@@ -384,6 +384,22 @@
             color: var(--gray-600);
         }
 
+        .about-portrait {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .about-portrait img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-lg);
+            filter: brightness(1.06) contrast(1.02);
+        }
+
         /* Fachgebiete */
         .fachgebiete-grid {
             display: grid;
@@ -976,6 +992,9 @@
         </div>
         <div class="about-grid">
             <div class="about-text fade-up">
+                <div class="about-portrait">
+                    <img src="images/portrait.jpg" alt="Mag. Andreas Grasböck, LL.B." loading="lazy">
+                </div>
                 <p>
                     Als Jurist mit <strong>mehr als 15 Jahren Erfahrung im Immobilienbereich</strong> bringe ich
                     ein breites Fundament in der Bewertung, Verwaltung und rechtlichen Beurteilung von
