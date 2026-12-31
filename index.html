@@ -398,6 +398,38 @@
             border: 4px solid var(--white);
             box-shadow: var(--shadow-lg);
             filter: brightness(1.06) contrast(1.02);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .about-portrait img:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 10000;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-overlay.active {
+            display: flex;
+        }
+
+        .photo-overlay img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
         }
 
         /* Fachgebiete */
@@ -959,7 +991,7 @@
         <div class="about-grid">
             <div class="about-text fade-up">
                 <div class="about-portrait">
-                    <img src="images/portrait.jpg" alt="Mag. Andreas Grasböck, LL.B." loading="lazy">
+                    <img src="images/portrait.jpg" alt="Mag. Andreas Grasböck, LL.B." loading="lazy" onclick="document.getElementById('photoOverlay').classList.add('active')">
                 </div>
                 <p>
                     Als Jurist mit <strong>mehr als 15 Jahren Erfahrung im Immobilienbereich</strong> bringe ich
@@ -1244,5 +1276,8 @@ window.addEventListener('scroll', () => {
     }
 });
 </script>
+<div class="photo-overlay" id="photoOverlay" onclick="this.classList.remove('active')">
+    <img src="images/portrait.jpg" alt="Mag. Andreas Grasböck, LL.B.">
+</div>
 </body>
 </html>
