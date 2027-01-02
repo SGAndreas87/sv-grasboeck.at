@@ -1429,24 +1429,26 @@
         </div>
         <div class="contact-form fade-up">
             <h3>Anfrage senden</h3>
-            <form id="contactForm" onsubmit="sendContactForm(event)">
+            <form id="contactForm" action="https://formspree.io/f/mppredjg" method="POST">
+                <input type="hidden" name="_subject" value="Neue Anfrage über sv-grasboeck.at">
+                <input type="text" name="_gotcha" style="display:none">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="cf-name">Name</label>
-                        <input type="text" id="cf-name" required placeholder="Ihr Name">
+                        <input type="text" id="cf-name" name="Name" required placeholder="Ihr Name">
                     </div>
                     <div class="form-group">
                         <label for="cf-email">E-Mail</label>
-                        <input type="email" id="cf-email" required placeholder="Ihre E-Mail-Adresse">
+                        <input type="email" id="cf-email" name="_replyto" required placeholder="Ihre E-Mail-Adresse">
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="cf-phone">Telefon (optional)</label>
-                    <input type="tel" id="cf-phone" placeholder="Ihre Telefonnummer">
+                    <input type="tel" id="cf-phone" name="Telefon" placeholder="Ihre Telefonnummer">
                 </div>
                 <div class="form-group">
                     <label for="cf-subject">Betreff</label>
-                    <select id="cf-subject">
+                    <select id="cf-subject" name="Betreff">
                         <option value="Anfrage Immobilienbewertung">Anfrage Immobilienbewertung</option>
                         <option value="Gutachten">Gutachten</option>
                         <option value="Beratung">Beratung</option>
@@ -1455,13 +1457,13 @@
                 </div>
                 <div class="form-group">
                     <label for="cf-message">Nachricht</label>
-                    <textarea id="cf-message" required placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+                    <textarea id="cf-message" name="Nachricht" required placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
                 </div>
                 <button type="submit" class="form-submit">
                     Nachricht senden
                     <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                 </button>
-                <div class="form-hint">Es öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Ich melde mich in der Regel innerhalb von 24 Stunden.</div>
+                <div class="form-hint">Ihre Nachricht wird über den Dienst <a href="https://formspree.io" target="_blank" rel="noopener" style="color:#b8963e;">formspree.io</a> übermittelt. Näheres in der <a href="datenschutz.html" style="color:#b8963e;">Datenschutzerklärung</a>. Ich melde mich in der Regel innerhalb von 24 Stunden.</div>
             </form>
         </div>
     </div>
@@ -1496,17 +1498,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-function sendContactForm(e) {
-    e.preventDefault();
-    var name = document.getElementById('cf-name').value;
-    var email = document.getElementById('cf-email').value;
-    var phone = document.getElementById('cf-phone').value;
-    var subject = document.getElementById('cf-subject').value;
-    var message = document.getElementById('cf-message').value;
-    var body = 'Name: ' + name + '\nE-Mail: ' + email + (phone ? '\nTelefon: ' + phone : '') + '\n\n' + message;
-    window.location.href = 'mailto:office@sv-grasboeck.at?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-}
 
 // Nav shrink on scroll
 window.addEventListener('scroll', () => {
