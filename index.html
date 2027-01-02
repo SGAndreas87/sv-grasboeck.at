@@ -6,6 +6,55 @@
     <meta name="description" content="Mag. Andreas Grasböck, LL.B. - Allgemein beeideter und gerichtlich zertifizierter Sachverständiger für Immobilienbewertung in Oberösterreich. Fachgebiete: Einfamilienhäuser, Zweifamilienhäuser, Baugründe.">
     <meta name="keywords" content="Sachverständiger, Immobilienbewertung, Gutachten, Oberösterreich, Linz, Baugründe, Einfamilienhaus, Zweifamilienhaus, Bewertung, Grasböck">
     <title>SV Grasböck - Sachverständiger für Immobilienbewertung</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231a2744'/%3E%3Cpath d='M7 22 L20 8 L33 22' fill='none' stroke='%23b8963e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='20' y='36' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='white' letter-spacing='2'%3EAG%3C/text%3E%3C/svg%3E">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SV Grasböck - Sachverständiger für Immobilienbewertung">
+    <meta property="og:description" content="Mag. Andreas Grasböck, LL.B. - Allgemein beeideter und gerichtlich zertifizierter Sachverständiger für Immobilien in Oberösterreich.">
+    <meta property="og:url" content="https://sv-grasboeck.at">
+    <meta property="og:locale" content="de_AT">
+    <meta property="og:site_name" content="SV Grasböck">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SV Grasböck - Sachverständiger für Immobilienbewertung">
+    <meta name="twitter:description" content="Allgemein beeideter und gerichtlich zertifizierter Sachverständiger für Immobilien in Oberösterreich.">
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "SV Grasböck - Sachverständiger für Immobilienbewertung",
+      "description": "Allgemein beeideter und gerichtlich zertifizierter Sachverständiger für Immobilien (Bewertung, Verwaltung, Nutzung) in Oberösterreich",
+      "url": "https://sv-grasboeck.at",
+      "telephone": "+4369911047547",
+      "email": "office@sv-grasboeck.at",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Reitling 8",
+        "addressLocality": "Wartberg ob der Aist",
+        "postalCode": "4224",
+        "addressCountry": "AT",
+        "addressRegion": "Oberösterreich"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 48.35,
+        "longitude": 14.50
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Oberösterreich"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Mag. Andreas Grasböck, LL.B.",
+        "jobTitle": "Allgemein beeideter und gerichtlich zertifizierter Sachverständiger"
+      },
+      "knowsAbout": ["Immobilienbewertung", "Einfamilienhäuser", "Zweifamilienhäuser", "Baugründe", "Liegenschaftsbewertung"],
+      "priceRange": "$$"
+    }
+    </script>
+    <!-- Fonts with display swap for faster rendering -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -717,6 +766,111 @@
             color: rgba(255,255,255,0.9);
         }
 
+        .contact-form {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(184,150,62,0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select option {
+            background: var(--navy);
+            color: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .form-submit svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--navy);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
         /* Footer */
         .footer {
             background: #111827;
@@ -1239,6 +1393,43 @@
                 <div class="contact-sv-detail"><strong>Eingetragen bis:</strong> 04. Februar 2030</div>
             </div>
         </div>
+        <div class="contact-form fade-up">
+            <h3>Anfrage senden</h3>
+            <form id="contactForm" onsubmit="sendContactForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cf-name">Name</label>
+                        <input type="text" id="cf-name" required placeholder="Ihr Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="cf-email">E-Mail</label>
+                        <input type="email" id="cf-email" required placeholder="Ihre E-Mail-Adresse">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cf-phone">Telefon (optional)</label>
+                    <input type="tel" id="cf-phone" placeholder="Ihre Telefonnummer">
+                </div>
+                <div class="form-group">
+                    <label for="cf-subject">Betreff</label>
+                    <select id="cf-subject">
+                        <option value="Anfrage Immobilienbewertung">Anfrage Immobilienbewertung</option>
+                        <option value="Gutachten">Gutachten</option>
+                        <option value="Beratung">Beratung</option>
+                        <option value="Sonstiges">Sonstiges</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cf-message">Nachricht</label>
+                    <textarea id="cf-message" required placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">
+                    Nachricht senden
+                    <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+                <div class="form-hint">Ihre Anfrage wird per E-Mail übermittelt. Ich melde mich in der Regel innerhalb von 24 Stunden.</div>
+            </form>
+        </div>
     </div>
 </section>
 
@@ -1271,6 +1462,17 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+function sendContactForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value;
+    const email = document.getElementById('cf-email').value;
+    const phone = document.getElementById('cf-phone').value;
+    const subject = document.getElementById('cf-subject').value;
+    const message = document.getElementById('cf-message').value;
+    const body = 'Name: ' + name + '\nE-Mail: ' + email + (phone ? '\nTelefon: ' + phone : '') + '\n\n' + message;
+    window.location.href = 'mailto:office@sv-grasboeck.at?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
 
 // Nav shrink on scroll
 window.addEventListener('scroll', () => {
