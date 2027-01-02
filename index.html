@@ -158,6 +158,35 @@
             background: rgba(184, 150, 62, 0.1);
         }
 
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--gold);
+            color: var(--navy) !important;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.55rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-left: 0.75rem;
+            transition: background 0.3s, transform 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light) !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-cta svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--navy);
+            fill: none;
+            stroke-width: 2;
+        }
+
         .nav-hamburger {
             display: none;
             background: none;
@@ -1027,6 +1056,7 @@
 
         @media (max-width: 640px) {
             .nav-links { display: none; }
+            .nav-inner > .nav-cta { display: none; }
             .nav-hamburger { display: block; }
             .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
             .hero-stat-number { font-size: 1.5rem; }
@@ -1070,6 +1100,10 @@
             <li><a href="#werdegang">Werdegang</a></li>
             <li><a href="#kontakt">Kontakt</a></li>
         </ul>
+        <a href="#kontakt" class="nav-cta" onclick="setTimeout(()=>document.getElementById('cf-name').focus(),500)">
+            Anfrage senden
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </a>
         <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
             <span></span><span></span><span></span>
         </button>
@@ -1080,6 +1114,10 @@
         <a href="#leistungen" onclick="closeMenu()">Leistungen</a>
         <a href="#werdegang" onclick="closeMenu()">Werdegang</a>
         <a href="#kontakt" onclick="closeMenu()">Kontakt</a>
+        <a href="#kontakt" class="nav-cta" style="margin:0.75rem 1rem 0;text-align:center;justify-content:center" onclick="closeMenu();setTimeout(()=>document.getElementById('cf-name').focus(),500)">
+            Anfrage senden
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </a>
     </div>
 </nav>
 
