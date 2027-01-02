@@ -1429,29 +1429,24 @@
         </div>
         <div class="contact-form fade-up">
             <h3>Anfrage senden</h3>
-            <form id="contactForm" action="https://formsubmit.co/office@sv-grasboeck.at" method="POST">
-                <input type="hidden" name="_subject" value="Neue Anfrage über sv-grasboeck.at">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://sv-grasboeck.at/#kontakt">
-                <input type="hidden" name="_template" value="table">
-                <input type="text" name="_honey" style="display:none">
+            <form id="contactForm" onsubmit="sendContactForm(event)">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="cf-name">Name</label>
-                        <input type="text" id="cf-name" name="Name" required placeholder="Ihr Name">
+                        <input type="text" id="cf-name" required placeholder="Ihr Name">
                     </div>
                     <div class="form-group">
                         <label for="cf-email">E-Mail</label>
-                        <input type="email" id="cf-email" name="E-Mail" required placeholder="Ihre E-Mail-Adresse">
+                        <input type="email" id="cf-email" required placeholder="Ihre E-Mail-Adresse">
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="cf-phone">Telefon (optional)</label>
-                    <input type="tel" id="cf-phone" name="Telefon" placeholder="Ihre Telefonnummer">
+                    <input type="tel" id="cf-phone" placeholder="Ihre Telefonnummer">
                 </div>
                 <div class="form-group">
                     <label for="cf-subject">Betreff</label>
-                    <select id="cf-subject" name="Betreff">
+                    <select id="cf-subject">
                         <option value="Anfrage Immobilienbewertung">Anfrage Immobilienbewertung</option>
                         <option value="Gutachten">Gutachten</option>
                         <option value="Beratung">Beratung</option>
@@ -1460,14 +1455,20 @@
                 </div>
                 <div class="form-group">
                     <label for="cf-message">Nachricht</label>
-                    <textarea id="cf-message" name="Nachricht" required placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+                    <textarea id="cf-message" required placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
                 </div>
                 <button type="submit" class="form-submit">
                     Nachricht senden
                     <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                 </button>
-                <div class="form-hint">Ihre Anfrage wird direkt an mich übermittelt. Ich melde mich in der Regel innerhalb von 24 Stunden.</div>
+                <div class="form-hint">Ihre Nachricht wird per E-Mail an office@sv-grasboeck.at übermittelt. Ich melde mich in der Regel innerhalb von 24 Stunden.</div>
             </form>
+            <div id="formSuccess" style="display:none;text-align:center;padding:2rem 1rem;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#b8963e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+                <h3 style="color:white;margin:1rem 0 0.5rem;font-family:'Playfair Display',serif;">Ihr E-Mail-Programm wurde geöffnet</h3>
+                <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.6;">Bitte senden Sie die vorbereitete E-Mail ab.<br>Falls sich kein E-Mail-Programm öffnet, schreiben Sie bitte direkt an:<br><a href="mailto:office@sv-grasboeck.at" style="color:#b8963e;font-weight:600;">office@sv-grasboeck.at</a></p>
+                <button onclick="document.getElementById('formSuccess').style.display='none';document.getElementById('contactForm').style.display='block';" style="margin-top:1rem;padding:0.6rem 1.5rem;background:transparent;border:1px solid rgba(184,150,62,0.4);color:#b8963e;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-size:0.85rem;">Neue Anfrage</button>
+            </div>
         </div>
     </div>
 </section>
@@ -1501,6 +1502,19 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+function sendContactForm(e) {
+    e.preventDefault();
+    var name = document.getElementById('cf-name').value;
+    var email = document.getElementById('cf-email').value;
+    var phone = document.getElementById('cf-phone').value;
+    var subject = document.getElementById('cf-subject').value;
+    var message = document.getElementById('cf-message').value;
+    var body = 'Name: ' + name + '\nE-Mail: ' + email + (phone ? '\nTelefon: ' + phone : '') + '\n\n' + message;
+    window.location.href = 'mailto:office@sv-grasboeck.at?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+}
 
 // Nav shrink on scroll
 window.addEventListener('scroll', () => {
